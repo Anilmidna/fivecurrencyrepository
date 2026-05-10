@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Unit Converter</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg,#081c3a,#2d0b52,#4b0d73);
+      overflow:hidden;
+      color:white;
+      padding:20px;
+    }
+
+    body::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      top:-120px;
+      left:-120px;
+      filter:blur(100px);
+    }
+
+    body::after{
+      content:'';
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:rgba(0,255,255,0.08);
+      border-radius:50%;
+      bottom:-100px;
+      right:-100px;
+      filter:blur(100px);
+    }
+
+    .glass-card{
+      position:relative;
+      width:100%;
+      max-width:700px;
+      padding:40px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.18);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .title{
+      text-align:center;
+      font-size:2.2rem;
+      font-weight:700;
+      margin-bottom:10px;
+      letter-spacing:-1px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:rgba(255,255,255,0.75);
+      margin-bottom:35px;
+      font-size:0.95rem;
+    }
+
+    .input-group{
+      margin-bottom:30px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:10px;
+      font-weight:500;
+      color:rgba(255,255,255,0.9);
+    }
+
+    input{
+      width:100%;
+      padding:16px 18px;
+      border:none;
+      border-radius:16px;
+      outline:none;
+      font-size:1rem;
+      background:rgba(255,255,255,0.15);
+      color:white;
+      border:1px solid transparent;
+      transition:all 0.3s ease;
+    }
+
+    input::placeholder{
+      color:rgba(255,255,255,0.5);
+    }
+
+    input:focus{
+      border:1px solid rgba(255,255,255,0.4);
+      background:rgba(255,255,255,0.2);
+      transform:scale(1.01);
+      box-shadow:0 0 15px rgba(255,255,255,0.15);
+    }
+
+    .results{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+    }
+
+    .currency-card{
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:20px;
+      padding:20px;
+      transition:all 0.35s ease;
+      cursor:pointer;
+    }
+
+    .currency-card:hover{
+      transform:translateY(-6px) scale(1.02);
+      background:rgba(255,255,255,0.18);
+      box-shadow:0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    .currency-name{
+      font-size:1rem;
+      font-weight:600;
+      margin-bottom:8px;
+    }
+
+    .currency-value{
+      font-size:1.5rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .rate{
+      color:rgba(255,255,255,0.7);
+      font-size:0.85rem;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:35px;
+      color:rgba(255,255,255,0.7);
+      font-size:0.9rem;
+    }
+
+    @media(max-width:600px){
+      .glass-card{
+        padding:25px;
+      }
+
+      .title{
+        font-size:1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-card">
+
+    <h1 class="title">💱 INR Currency Converter</h1>
+    <p class="subtitle">
+      Real-world inspired conversion experience with modern glassmorphism UI
+    </p>
+
+    <div class="input-group">
+      <label>Enter Amount in Indian Rupees (INR)</label>
+      <input 
+        type="number" 
+        id="inrInput" 
+        placeholder="Example: 1000"
+        value="1000"
+      />
+    </div>
+
+    <div class="results">
+
+      <div class="currency-card">
+        <div class="currency-name">🇺🇸 US Dollar (USD)</div>
+        <div class="currency-value" id="usd">0</div>
+        <div class="rate">1 INR = 0.012 USD</div>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-name">🇬🇧 British Pound (GBP)</div>
+        <div class="currency-value" id="gbp">0</div>
+        <div class="rate">1 INR = 0.009 GBP</div>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-name">🇯🇵 Japanese Yen (JPY)</div>
+        <div class="currency-value" id="jpy">0</div>
+        <div class="rate">1 INR = 1.78 JPY</div>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-name">🇦🇺 Australian Dollar (AUD)</div>
+        <div class="currency-value" id="aud">0</div>
+        <div class="rate">1 INR = 0.018 AUD</div>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-name">🇸🇬 Singapore Dollar (SGD)</div>
+        <div class="currency-value" id="sgd">0</div>
+        <div class="rate">1 INR = 0.016 SGD</div>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-name">🇪🇺 Euro (EUR)</div>
+        <div class="currency-value" id="eur">0</div>
+        <div class="rate">1 INR = 0.011 EUR</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Built with Vibe Coding | Anil Kumar
+    </div>
+
+  </div>
+
+  <script>
+
+    const rates = {
+      usd: 0.012,
+      gbp: 0.009,
+      jpy: 1.78,
+      aud: 0.018,
+      sgd: 0.016,
+      eur: 0.011
+    };
+
+    const input = document.getElementById("inrInput");
+
+    function convertCurrency() {
+      const inr = parseFloat(input.value) || 0;
+
+      document.getElementById("usd").innerText =
+        "$ " + (inr * rates.usd).toFixed(2);
+
+      document.getElementById("gbp").innerText =
+        "£ " + (inr * rates.gbp).toFixed(2);
+
+      document.getElementById("jpy").innerText =
+        "¥ " + (inr * rates.jpy).toFixed(2);
+
+      document.getElementById("aud").innerText =
+        "A$ " + (inr * rates.aud).toFixed(2);
+
+      document.getElementById("sgd").innerText =
+        "S$ " + (inr * rates.sgd).toFixed(2);
+
+      document.getElementById("eur").innerText =
+        "€ " + (inr * rates.eur).toFixed(2);
+    }
+
+    input.addEventListener("input", convertCurrency);
+
+    convertCurrency();
+
+  </script>
+
+</body>
+</html>
